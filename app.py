@@ -121,7 +121,7 @@ def inspect(image):
 
 
 
-st.set_page_config(page_title="SurfaceGuard AI | Inspection", page_icon="◈", layout="wide")
+st.set_page_config(page_title="SurfaceGuard AI | Inspection", layout="wide")
 st.markdown("""
 <style>
 .stApp {background:#595f66;color:#f4f5fa;}
@@ -129,9 +129,7 @@ st.markdown("""
 .block-container{max-width:1240px;padding-top:2.8rem;padding-bottom:3rem;}
 h1,h2,h3,.hero-title,.kpi-value{font-family:"Century Gothic","Avenir Next", "Trebuchet MS",sans-serif!important;letter-spacing:-.045em;}
 .sg-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #777d83;padding:0 0 16px;margin-bottom:24px;}
-.sg-brand{font-size:17px;font-weight:700;letter-spacing:.04em;}
-.sg-mark{color:#dbff00;font-size:24px;margin-right:8px;}
-.sg-tag{color:#e9ebec;font-size:11px;letter-spacing:.13em;text-transform:uppercase;}
+.sg-brand{font-family:"Century Gothic","Avenir Next","Trebuchet MS",sans-serif;font-size:clamp(24px,4vw,36px);font-weight:700;letter-spacing:-.025em;color:#DBFF00;}
 .hero{background:linear-gradient(125deg,#454b51 0%,#454b51 66%,#33363a 66%);border-radius:14px;padding:32px 36px;position:relative;overflow:hidden;border:1px solid #747a80;margin-bottom:10px;}
 .hero-title{color:#f5f6fc;font-weight:400;font-size:clamp(36px,6vw,76px);line-height:.99;margin:10px 0 18px;}
 .hero-title span{color:#dbff00;}
@@ -147,16 +145,14 @@ h1,h2,h3,.hero-title,.kpi-value{font-family:"Century Gothic","Avenir Next", "Tre
 .defect{background:#454b51;border:1px solid #747a80;border-radius:10px;padding:14px;margin-bottom:6px;}
 .defect-title{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600;font-size:15px;}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;}
-.track{height:6px;background:#303338;border-radius:9px;margin:12px 0 8px;overflow:hidden;}
-.track div{height:100%;border-radius:9px;}
 [data-testid="stFileUploaderDropzone"]{border:1px dashed #92989e;border-radius:12px;}
 [data-testid="stVerticalBlockBorderWrapper"]{border-radius:12px;}
 .stButton button[kind="primary"]{background:#dbff00;color:#272b2e;border:1px solid #dbff00;font-weight:750;}
 .stButton button[kind="primary"]:hover{background:#e8ff67;color:#272b2e;}
 [data-testid="stImage"] img{border-radius:8px;}
-@media(max-width:600px){.hero{padding:22px;}.sg-nav{align-items:flex-start;}.sg-tag{font-size:9px;}.kpi{min-height:90px;}}
+@media(max-width:600px){.hero{padding:22px;}.sg-nav{align-items:flex-start;}.kpi{min-height:90px;}}
 </style>
-<div class="sg-nav"><div class="sg-brand"><span class="sg-mark">◈</span>SURFACEGUARD / AI</div><div class="sg-tag">Surface inspection · 01</div></div>
+<div class="sg-nav"><div class="sg-brand">SurfaceGuard AI</div></div>
 <div class="hero"><div class="eyebrow">Machine vision / Quality control</div><div class="hero-title">Precision<br>surface <span>inspection.</span></div><p>Identify and visualize four types of industrial surface defects with pixel-level segmentation. Upload a strip to begin an AI-powered inspection.</p></div>
 """, unsafe_allow_html=True)
 
@@ -245,16 +241,14 @@ if result is None:
 gallery, rows = result["gallery"], result["rows"]
 rgb = np.array(image)
 union = np.logical_or.reduce([mask > 0 for mask, _ in gallery])
-coverage = 100*int(union.sum())/(WIDTH*HEIGHT)
 count = sum(row[2] > 0 for row in rows)
 html('<div class="eyebrow" style="margin-top:25px">02 / Inspection results</div>')
 st.subheader("Surface overview")
 status = "Defects detected" if count else "No defects detected"
 html(f'<div class="sg-status"><div class="eyebrow">Inspection complete</div><div style="font-size:25px;margin:7px 0">{status}</div><div class="sg-mini">Model prediction · {escape(result["timestamp"])}</div></div>')
-cols = st.columns(4)
+cols = st.columns(3)
 for col, args in zip(cols, [
     ("Defect classes", f"{count}/4", "Classes detected"),
-    ("Affected area", f"{coverage:.2f}%", "Unique predicted pixels"),
     ("Affected pixels", f"{int(union.sum()):,}", f"Out of {WIDTH*HEIGHT:,}"),
     ("Processing time", f'{result["elapsed"]:.1f}s', "Includes initial model loading"),
 ]):
@@ -282,13 +276,12 @@ with st.container(border=True):
 
 html('<div class="eyebrow" style="margin-top:22px">03 / Breakdown</div>')
 st.subheader("Defect-by-defect analysis")
-st.caption("Coverage is the percentage of the full strip predicted for each class. Classes may overlap.")
+st.caption("Defect masks show the predicted regions for each class.")
 for first in range(0,4,2):
     cols = st.columns(2)
     for col, ((mask,label), (_,status,pixels), color) in zip(cols, zip(gallery[first:first+2], rows[first:first+2], COLORS[first:first+2])):
-        pct = 100*pixels/(WIDTH*HEIGHT)
         with col:
-            html(f'<div class="defect"><div class="defect-title"><span><i class="dot" style="background:rgb{color}"></i>{label.replace("_"," ").title()}</span><span class="sg-mini">{status}</span></div><div style="font-size:27px;margin-top:8px">{pct:.2f}%</div><div class="track"><div style="width:{pct:.4f}%;background:rgb{color}"></div></div><div class="sg-mini">{pixels:,} predicted pixels</div></div>')
+            html(f'<div class="defect"><div class="defect-title"><span><i class="dot" style="background:rgb{color}"></i>{label.replace("_"," ").title()}</span><span class="sg-mini">{status}</span></div><div style="font-size:27px;margin-top:10px">{pixels:,}</div><div class="sg-mini">Predicted pixels</div></div>')
             st.image(mask, caption=f"{label.replace('_',' ').title()} · segmentation mask", width="stretch", clamp=True)
 
 html('<div class="eyebrow" style="margin-top:22px">04 / Export</div>')
