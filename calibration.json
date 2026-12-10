@@ -1,0 +1,104 @@
+{
+  "name": "mit_tta",
+  "members": [
+    [
+      "mit_b4_focus",
+      "tta"
+    ]
+  ],
+  "weights": [
+    1.0
+  ],
+  "thresholds": [
+    0.3,
+    0.5,
+    0.4,
+    0.3
+  ],
+  "areas": [
+    150,
+    256,
+    150,
+    150
+  ],
+  "peaks": [
+    0.0,
+    0.9,
+    0.0,
+    0.0
+  ],
+  "classes": [
+    "defect_a",
+    "defect_b",
+    "defect_c",
+    "defect_d"
+  ],
+  "shape": [
+    128,
+    800
+  ],
+  "rle_order": "F",
+  "tta_flips": [
+    [],
+    [
+      -1
+    ],
+    [
+      -2
+    ],
+    [
+      -2,
+      -1
+    ]
+  ],
+  "metric": "pair_penalty_proxy",
+  "model_specs": {
+    "mit_b4_focus": {
+      "name": "mit_b4_focus",
+      "encoder": "mit_b4",
+      "seed": 11,
+      "encoder_lr": 0.0001,
+      "decoder_lr": 0.0003,
+      "minutes": 240,
+      "epochs": 15,
+      "patience": 3,
+      "bce_weight": 0.45,
+      "competitive": true
+    }
+  },
+  "calibration_metrics": {
+    "score_proxy": 0.7528216465344338,
+    "foreground_dice": 0.6511517601430081,
+    "false_positive_score": 0.9996708139544439,
+    "empty_accuracy": 0.9708125164343939,
+    "pair_penalty_proxy": 0.7470499870304239,
+    "naive_dice": 0.9205821360685711,
+    "pixel_accuracy": 0.9966094386323969,
+    "dice_defect_a": 0.41018313265196304,
+    "f1_defect_a": 0.6153846153846154,
+    "precision_defect_a": 0.6213592233009708,
+    "recall_defect_a": 0.6095238095238096,
+    "pred_rate_defect_a": 0.09131205673758866,
+    "true_rate_defect_a": 0.09308510638297872,
+    "dice_defect_b": 0.503892139261963,
+    "f1_defect_b": 0.631578947368421,
+    "precision_defect_b": 0.5333333333333333,
+    "recall_defect_b": 0.7741935483870968,
+    "pred_rate_defect_b": 0.0398936170212766,
+    "true_rate_defect_b": 0.0274822695035461,
+    "dice_defect_c": 0.6765565851509786,
+    "f1_defect_c": 0.8992443324937027,
+    "precision_defect_c": 0.9130434782608695,
+    "recall_defect_c": 0.8858560794044665,
+    "pred_rate_defect_c": 0.3466312056737589,
+    "true_rate_defect_c": 0.35726950354609927,
+    "dice_defect_d": 0.7666141698821846,
+    "f1_defect_d": 0.9096209912536443,
+    "precision_defect_d": 0.9017341040462428,
+    "recall_defect_d": 0.9176470588235294,
+    "pred_rate_defect_d": 0.15336879432624115,
+    "true_rate_defect_d": 0.15070921985815602,
+    "presence_macro_f1": 0.7639572216250959,
+    "macro_class_dice": 0.5893115067367722
+  }
+}
